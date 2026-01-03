@@ -1,6 +1,6 @@
 'use client';
 import { getCropById, getOrderById } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils';
@@ -9,7 +9,9 @@ import { Banknote, ShieldCheck } from 'lucide-react';
 import type { Order } from '@/lib/types';
 import { useEffect, useState } from 'react';
 
-export default function OrderStatusPage({ params: { id } }: { params: { id: string } }) {
+export default function OrderStatusPage() {
+  const params = useParams();
+  const id = params.id as string;
   const [order, setOrder] = useState<Order | null>(null);
 
   useEffect(() => {

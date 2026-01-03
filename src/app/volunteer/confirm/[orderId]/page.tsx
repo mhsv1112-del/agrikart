@@ -1,12 +1,14 @@
 'use client';
 import { getCropById, getOrderById } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ConfirmationForm from '@/components/agrikart/ConfirmationForm';
 import { useEffect, useState } from 'react';
 import type { Order, Crop } from '@/lib/types';
 
-export default function ConfirmOrderPage({ params: { orderId } }: { params: { orderId: string } }) {
+export default function ConfirmOrderPage() {
+  const params = useParams();
+  const orderId = params.orderId as string;
   const [order, setOrder] = useState<Order | undefined>(undefined);
   const [crop, setCrop] = useState<Crop | undefined>(undefined);
 

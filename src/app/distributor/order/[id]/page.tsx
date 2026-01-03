@@ -1,7 +1,7 @@
 'use client';
 
 import { getCropById } from '@/lib/data';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -12,8 +12,10 @@ import { ArrowLeft, Minus, Plus, Truck } from 'lucide-react';
 import Link from 'next/link';
 import type { Crop } from '@/lib/types';
 
-export default function OrderPage({ params: { id } }: { params: { id: string } }) {
+export default function OrderPage() {
   const router = useRouter();
+  const params = useParams();
+  const id = params.id as string;
   const [crop, setCrop] = useState<Crop | null>(null);
   const [quantity, setQuantity] = useState(10);
   
