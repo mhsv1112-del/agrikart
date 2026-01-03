@@ -5,9 +5,19 @@ import CropCard from '@/components/agrikart/CropCard';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { MapPin } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 export default function DistributorPage() {
   const crops = mockCrops;
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="container mx-auto p-4 py-8">
