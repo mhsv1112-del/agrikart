@@ -1,5 +1,8 @@
 import type { Crop, Order } from './types';
-import { PlaceHolderImages } from './placeholder-images';
+import placeholderData from './placeholder-images.json';
+import type { ImagePlaceholder } from './types';
+
+const PlaceHolderImages: ImagePlaceholder[] = placeholderData.placeholderImages;
 
 export const mockCrops: Crop[] = [
   {
