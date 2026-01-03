@@ -1,5 +1,5 @@
-# Firebase Studio
+# AgriKart
 
-This is a NextJS starter in Firebase Studio.
+AgriKart is a platform designed to connect farmers with distributors, streamlining the process of selling and buying crops. It features location-based crop discovery, simplified order management, and an AI-powered assistant to help volunteers with data entry.
 
-To get started, take a look at src/app/page.tsx.
+This is a Next.js application bootstrapped with `create-next-app` and customized for Firebase Studio.
