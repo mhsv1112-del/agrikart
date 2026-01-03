@@ -1,3 +1,5 @@
+'use client';
+
 import { mockCrops } from '@/lib/data';
 import CropCard from '@/components/agrikart/CropCard';
 import { Input } from '@/components/ui/input';
