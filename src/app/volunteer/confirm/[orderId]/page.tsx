@@ -6,12 +6,12 @@ import ConfirmationForm from '@/components/agrikart/ConfirmationForm';
 import { useEffect, useState } from 'react';
 import type { Order, Crop } from '@/lib/types';
 
-export default function ConfirmOrderPage({ params }: { params: { orderId: string } }) {
+export default function ConfirmOrderPage({ params: { orderId } }: { params: { orderId: string } }) {
   const [order, setOrder] = useState<Order | undefined>(undefined);
   const [crop, setCrop] = useState<Crop | undefined>(undefined);
 
   useEffect(() => {
-    const foundOrder = getOrderById(params.orderId);
+    const foundOrder = getOrderById(orderId);
     if (foundOrder) {
       setOrder(foundOrder);
       const foundCrop = getCropById(foundOrder.cropId);
@@ -23,7 +23,7 @@ export default function ConfirmOrderPage({ params }: { params: { orderId: string
     } else {
       notFound();
     }
-  }, [params]);
+  }, [orderId]);
 
 
   if (!order || !crop) {

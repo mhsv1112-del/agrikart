@@ -12,20 +12,19 @@ import { ArrowLeft, Minus, Plus, Truck } from 'lucide-react';
 import Link from 'next/link';
 import type { Crop } from '@/lib/types';
 
-export default function OrderPage({ params }: { params: { id: string } }) {
+export default function OrderPage({ params: { id } }: { params: { id: string } }) {
   const router = useRouter();
   const [crop, setCrop] = useState<Crop | null>(null);
   const [quantity, setQuantity] = useState(10);
   
   useEffect(() => {
-    const { id } = params;
     const foundCrop = getCropById(id);
     if (foundCrop) {
       setCrop(foundCrop);
     } else {
       notFound();
     }
-  }, [params]);
+  }, [id]);
 
 
   const logisticsFee = useMemo(() => {

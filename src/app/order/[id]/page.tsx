@@ -9,12 +9,12 @@ import { Banknote, ShieldCheck } from 'lucide-react';
 import type { Order } from '@/lib/types';
 import { useEffect, useState } from 'react';
 
-export default function OrderStatusPage({ params }: { params: { id: string } }) {
+export default function OrderStatusPage({ params: { id } }: { params: { id: string } }) {
   const [order, setOrder] = useState<Order | null>(null);
 
   useEffect(() => {
-    const fetchedOrder = getOrderById(params.id) ?? {
-      id: params.id,
+    const fetchedOrder = getOrderById(id) ?? {
+      id: id,
       cropId: '1',
       distributorName: 'Swiggy Instamart',
       quantityKg: 50,
@@ -29,7 +29,7 @@ export default function OrderStatusPage({ params }: { params: { id: string } }) 
     } else {
       notFound();
     }
-  }, [params]);
+  }, [id]);
 
   if (!order) {
     return (
