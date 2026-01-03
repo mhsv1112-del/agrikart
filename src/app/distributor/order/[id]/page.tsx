@@ -14,17 +14,18 @@ import type { Crop } from '@/lib/types';
 
 export default function OrderPage({ params }: { params: { id: string } }) {
   const router = useRouter();
+  const { id } = params;
   const [crop, setCrop] = useState<Crop | null>(null);
   const [quantity, setQuantity] = useState(10);
   
   useEffect(() => {
-    const foundCrop = getCropById(params.id);
+    const foundCrop = getCropById(id);
     if (foundCrop) {
       setCrop(foundCrop);
     } else {
       notFound();
     }
-  }, [params.id]);
+  }, [id]);
 
 
   const logisticsFee = useMemo(() => {
