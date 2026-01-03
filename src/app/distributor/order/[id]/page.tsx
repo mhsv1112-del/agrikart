@@ -17,7 +17,7 @@ export default function OrderPage() {
   const params = useParams();
   const id = params.id as string;
   const [crop, setCrop] = useState<Crop | null>(null);
-  const [quantity, setQuantity] = useState(10);
+  const [quantity, setQuantity] = useState(100);
   
   useEffect(() => {
     const foundCrop = getCropById(id);
@@ -96,19 +96,20 @@ export default function OrderPage() {
                 Quantity (in kg)
               </label>
               <div className="flex items-center">
-                <Button variant="outline" size="icon" onClick={() => setQuantity(Math.max(1, quantity - 10))}>
+                <Button variant="outline" size="icon" onClick={() => setQuantity(Math.max(100, quantity - 100))}>
                   <Minus className="h-4 w-4" />
                 </Button>
                 <Input
                   id="quantity"
                   type="number"
                   value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 0))}
+                  onChange={(e) => setQuantity(Math.max(100, parseInt(e.target.value) || 0))}
                   className="mx-2 text-center"
-                  min="1"
+                  min="100"
+                  step="100"
                   max={crop.availableQuantityKg}
                 />
-                <Button variant="outline" size="icon" onClick={() => setQuantity(Math.min(crop.availableQuantityKg, quantity + 10))}>
+                <Button variant="outline" size="icon" onClick={() => setQuantity(Math.min(crop.availableQuantityKg, quantity + 100))}>
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
