@@ -1,3 +1,4 @@
+'use client';
 import { getCropById, getOrderById } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -5,29 +6,48 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { formatCurrency } from '@/lib/utils';
 import OrderStatusTracker from '@/components/agrikart/OrderStatusTracker';
 import { Banknote, ShieldCheck } from 'lucide-react';
+import type { Order } from '@/lib/types';
+import { useEffect, useState } from 'react';
 
 export default function OrderStatusPage({ params }: { params: { id: string } }) {
-  // In a real app, you'd fetch the real order. Here we simulate.
-  const order = getOrderById('ORD-001') ?? {
-    id: params.id,
-    cropId: '1',
-    distributorName: 'Swiggy Instamart',
-    quantityKg: 50,
-    totalPrice: 1650,
-    logisticsFee: 150,
-    status: 'Placed',
-    pincode: '500081',
-    date: new Date().toISOString().split('T')[0],
-  };
+  const [order, setOrder] = useState<Order | null>(null);
+
+  useEffect(() => {
+    const fetchedOrder = getOrderById(params.id) ?? {
+      id: params.id,
+      cropId: '1',
+      distributorName: 'Swiggy Instamart',
+      quantityKg: 50,
+      totalPrice: 1650,
+      logisticsFee: 150,
+      status: 'Placed',
+      pincode: '500081',
+      date: new Date().toISOString().split('T')[0],
+    };
+    if (fetchedOrder) {
+      setOrder(fetchedOrder);
+    } else {
+      notFound();
+    }
+  }, [params]);
 
   if (!order) {
-    notFound();
+    return (
+        <div className="container p-4 py-8">
+            <h1 className="font-headline text-2xl font-bold">Loading order details...</h1>
+        </div>
+    );
   }
 
   const crop = getCropById(order.cropId);
 
   if (!crop) {
-    notFound();
+    // This can happen briefly while order is loading, handle gracefully
+    return (
+        <div className="container p-4 py-8">
+            <h1 className="font-headline text-2xl font-bold">Loading crop details...</h1>
+        </div>
+    );
   }
 
   const isPaymentHeld = ['Confirmed', 'Pickup'].includes(order.status);

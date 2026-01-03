@@ -1,16 +1,33 @@
+'use client';
 import { getCropById, getOrderById } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import ConfirmationForm from '@/components/agrikart/ConfirmationForm';
+import { useEffect, useState } from 'react';
+import type { Order, Crop } from '@/lib/types';
 
 export default function ConfirmOrderPage({ params }: { params: { orderId: string } }) {
-  const order = getOrderById(params.orderId);
-  if (!order) {
-    notFound();
-  }
-  const crop = getCropById(order.cropId);
-  if (!crop) {
-    notFound();
+  const [order, setOrder] = useState<Order | undefined>(undefined);
+  const [crop, setCrop] = useState<Crop | undefined>(undefined);
+
+  useEffect(() => {
+    const foundOrder = getOrderById(params.orderId);
+    if (foundOrder) {
+      setOrder(foundOrder);
+      const foundCrop = getCropById(foundOrder.cropId);
+      if(foundCrop) {
+        setCrop(foundCrop);
+      } else {
+        notFound();
+      }
+    } else {
+      notFound();
+    }
+  }, [params]);
+
+
+  if (!order || !crop) {
+    return <div className="container mx-auto max-w-2xl p-4 py-8">Loading...</div>;
   }
 
   return (
