@@ -5,7 +5,6 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import Image from 'next/image';
 import { Button } from '../ui/button';
@@ -32,7 +31,7 @@ export default function CropCard({ crop }: CropCardProps) {
           />
         </div>
         <div className="p-4">
-          <CardTitle className="font-headline text-xl">{crop.name}</CardTitle>
+          <div className="font-headline text-xl font-semibold">{crop.name}</div>
           <CardDescription>by {crop.farmerName}</CardDescription>
         </div>
       </CardHeader>
